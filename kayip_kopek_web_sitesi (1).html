@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahibi Kim Acaba?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+      color: #333;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+    header h1 { margin: 0; }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #34495e;
+    }
+    nav button {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      background: #34495e;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    nav button.active {
+      background: #e74c3c;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    button.submit {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #222;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🐾 Sahibi Kim Acaba?</h1>
+  <p>Kayıp ve bulunan hayvan ilan platformu</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('kayip')">Kayıp İlanları</button>
+  <button onclick="showSection('bulunan')">Sahibi Var mı?</button>
+</nav>
+
+<div class="container">
+
+  <!-- KAYIP İLANLARI -->
+  <div id="kayip" class="section active">
+    <div class="card">
+      <h2>Kayıp Hayvan İlanı Oluştur</h2>
+      <input type="text" placeholder="Hayvanın Adı">
+      <input type="text" placeholder="Türü / Cinsi">
+      <input type="text" placeholder="Kaybolduğu Şehir / Mahalle">
+      <input type="text" placeholder="Konum Linki (Google Maps linki yapıştır)">
+      <textarea placeholder="Açıklama (nasıl kayboldu, özellikleri vb.)"></textarea>
+      <input type="tel" placeholder="İletişim Telefonu">
+      <button class="submit">İlanı Paylaş</button>
+    </div>
+  </div>
+
+  <!-- BULUNAN HAYVANLAR -->
+  <div id="bulunan" class="section">
+    <div class="card">
+      <h2>Bulunan Hayvan İlanı Oluştur</h2>
+      <input type="text" placeholder="Bulunan Hayvan Türü">
+      <input type="text" placeholder="Bulunduğu Şehir / Mahalle">
+      <input type="text" placeholder="Konum Linki (Google Maps linki yapıştır)">
+      <textarea placeholder="Hayvanın özellikleri"></textarea>
+      <input type="tel" placeholder="Size ulaşılacak telefon">
+      <button class="submit">İlanı Paylaş</button>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Bir canı yuvasına kavuşturmak için paylaş ❤️</p>
+</footer>
+
+<script>
+  function showSection(sectionId) {
+    const sections = document.querySelectorAll('.section');
+    const buttons = document.querySelectorAll('nav button');
+
+    sections.forEach(s => s.classList.remove('active'));
+    buttons.forEach(b => b.classList.remove('active'));
+
+    document.getElementById(sectionId).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
